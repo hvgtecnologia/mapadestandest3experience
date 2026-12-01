@@ -123,7 +123,7 @@ addBlock(2, 570, 110, 15, 1);
 // ── Blocos horizontais à esquerda (2 × 7) ────────────────────
 const LEFT_X = 200;
 const LEFT_Y = [626, 736, 846, 956];
-([[3, 'Finanças/Prestação de Serviços'], [4, 'Casa e Lar'], [5, 'Esportes e Beleza'], [6, 'Turismo']] as [number, string][]).forEach(([n, nome], i) => {
+([[3, 'Finanças/Prestação de Serviços'], [4, 'Marketing e Comunicação'], [5, 'Esportes e Beleza'], [6, 'Turismo']] as [number, string][]).forEach(([n, nome], i) => {
     sector(n, nome, 36, LEFT_Y[i] + 18, 158);
     addBlock(n, LEFT_X, LEFT_Y[i], 2, 7);
 });
@@ -137,7 +137,7 @@ addBlock(8, 935, 505, 1, 5);
 // ── Grade central superior (2 × 6) ───────────────────────────
 const GRID_X = [580, 700, 820, 940, 1060, 1180];
 const UP_Y = 705;
-([[9, 'Moda'], [10, 'Gestantes e Baby'], [11, 'Educação'], [12, 'Eventos'], [13, 'Saúde'], [14, 'Automotivo']] as [number, string][])
+([[9, 'Eventos'], [10, 'Gestantes e Baby'], [11, 'Educação'], [12, 'Moda'], [13, 'Saúde'], [14, 'Automotivo']] as [number, string][])
     .forEach(([n, nome], i) => {
         sector(n, nome, GRID_X[i] - 21, UP_Y - 40, 116);
         addBlock(n, GRID_X[i], UP_Y, 6, 2);
@@ -145,7 +145,7 @@ const UP_Y = 705;
 
 // ── Grade central inferior (2 × 6) ───────────────────────────
 const LOW_Y = 1000;
-([[15, 'Marketing e Comunicação'], [16, 'Pet'], [17, 'Construção'], [18, 'Agro'], [19, 'Saúde']] as [number, string][])
+([[15, 'Casa e Lar'], [16, 'Pet'], [17, 'Construção'], [18, 'Agro'], [19, 'Saúde']] as [number, string][])
     .forEach(([n, nome], i) => {
         sector(n, nome, GRID_X[i] - 21, LOW_Y - 40, 116);
         addBlock(n, GRID_X[i], LOW_Y, 6, 2);

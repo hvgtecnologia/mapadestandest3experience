@@ -137,7 +137,7 @@ addBlock(8, 935, 505, 1, 5);
 // ── Grade central superior (2 × 6) ───────────────────────────
 const GRID_X = [580, 700, 820, 940, 1060, 1180];
 const UP_Y = 705;
-([[9, 'Eventos'], [10, 'Gestantes e Baby'], [11, 'Educação'], [12, 'Moda'], [13, 'Saúde'], [14, 'Automotivo']] as [number, string][])
+([[9, 'Eventos'], [10, 'Gestantes e Baby'], [11, 'Soluções Empresariais'], [12, 'Moda'], [13, 'Saúde'], [14, 'Automotivo']] as [number, string][])
     .forEach(([n, nome], i) => {
         sector(n, nome, GRID_X[i] - 21, UP_Y - 40, 116);
         addBlock(n, GRID_X[i], UP_Y, 6, 2);
@@ -145,15 +145,24 @@ const UP_Y = 705;
 
 // ── Grade central inferior (2 × 6) ───────────────────────────
 const LOW_Y = 1000;
-([[15, 'Casa e Lar'], [16, 'Pet'], [17, 'Construção'], [18, 'Agro'], [19, 'Saúde']] as [number, string][])
+([[15, 'Casa e Lar'], [16, 'Pet'], [17, 'Construção'], [18, 'Educação'], [19, 'Saúde']] as [number, string][])
     .forEach(([n, nome], i) => {
         sector(n, nome, GRID_X[i] - 21, LOW_Y - 40, 116);
         addBlock(n, GRID_X[i], LOW_Y, 6, 2);
     });
 
-// 20 Automotivo (antigo 22) — 2 × 5
-sector(20, 'Automotivo', GRID_X[5] - 21, LOW_Y - 40, 150);
-addBlock(20, GRID_X[5], LOW_Y, 5, 2);
+// 20 Agro — 10 stands individuais de 4×4 m, colados ao muro na esquina
+// (Av. Geraldo Athayde × linha do trem): descem o muro direito e seguem a diagonal
+const AGRO_LADO = 40;
+const AGRO_POS: [number, number][] = [
+    [1422, 970], [1422, 1016], [1422, 1062], [1422, 1108],
+    [1378, 1150], [1334, 1191], [1290, 1232], [1246, 1273],
+    [1202, 1305], [1156, 1305],
+];
+sector(20, 'Agro', 1225, 1040, 150);
+AGRO_POS.forEach(([x, y]) => {
+    standPositions.push({ numero: nextNumero++, tipo: 'prata', setor: 20, x, y, width: AGRO_LADO, height: AGRO_LADO });
+});
 
 // 21 Kids e Playground — 1 × 7
 sector(21, 'Kids e Playground', 700, 1230, 200);
@@ -321,6 +330,7 @@ export const annotations: MapAnnotation[] = [
     { type: 'entrance', label: '↓ ENTRADA', x: 540, y: 148, fontSize: 13, color: '#22c55e' },
     { type: 'text', label: 'Jardim', x: 240, y: 560, fontSize: 16, color: '#4ade80' },
     { type: 'text', label: 'Jardim', x: 627, y: 560, fontSize: 12, color: '#4ade80', rotation: -90 },
+    { type: 'text', label: '4×4 m · individuais', x: 1300, y: 1086 + OY, fontSize: 11, color: '#4ade80' },
     { type: 'text', label: 'ALIMENTAÇÃO · BAR — tendas 10×10m', x: 917, y: 254, fontSize: 10, color: '#facc15' },
 ];
 

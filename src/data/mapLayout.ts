@@ -61,10 +61,11 @@ export interface Sector {
 //
 //  Numeração (sequencial; dentro do bloco: esquerda→direita, cima→baixo):
 //    1–247   setores 1 a 21
+//    248–251 Feirão de Empregos (stands 3×3 m)
 //
 //  O "miolo" (setores 1–21) é desenhado em coordenadas próprias e
 //  depois deslocado OY px para baixo, abrindo espaço para a faixa
-//  superior (Feirão, Credenciamento, Alimentação/Bar, W.C, Currais).
+//  superior (Feirão, Credenciamento, Feirão de Empregos, W.C, Currais).
 // ============================================================
 
 export const SVG_W = 1600;
@@ -188,6 +189,10 @@ const mainAreas: SpecialArea[] = [
         x: 1280, y: 440, width: 175, height: 90, color: '#475569', textColor: '#e2e8f0', fontSize: 14, borderRadius: 6,
     },
     {
+        id: 'praca-alimentacao', label: 'PRAÇA DE ALIMENTAÇÃO',
+        x: 220, y: 1075, width: 200, height: 85, color: '#b45309', textColor: '#fde68a', fontSize: 13, borderRadius: 6,
+    },
+    {
         id: 'pm-mg', label: 'PM MG',
         x: 200, y: 1175, width: 150, height: 50, color: '#1d4ed8', textColor: '#bfdbfe', fontSize: 18, borderRadius: 6,
     },
@@ -244,7 +249,15 @@ standPositions.forEach(p => { p.y += OY; });
 sectors.forEach(s => { s.labelY += OY; });
 mainAreas.forEach(a => { a.y += OY; });
 
-export const TOTAL_STANDS = standPositions.length; // 247
+// ════════════════════════════════════════════════════════════
+//  FAIXA SUPERIOR — Feirão de Empregos (4 stands 3×3 m, 248–251)
+// ════════════════════════════════════════════════════════════
+sector(101, 'Feirão de Empregos', 802, 143, 230, true);
+[0, 1, 2, 3].forEach(i => {
+    standPositions.push({ numero: nextNumero++, tipo: 'outro', setor: 101, x: 808 + i * 58, y: 186, width: 44, height: 44 });
+});
+
+export const TOTAL_STANDS = standPositions.length; // 251
 
 const topAreas: SpecialArea[] = [
     // 4 tendas do Feirão
@@ -259,6 +272,11 @@ const topAreas: SpecialArea[] = [
     {
         id: 'emerg-credenciamento', label: 'EMERGÊNCIA',
         x: 520, y: 290, width: 90, height: 26, color: '#b91c1c', textColor: '#fecaca', fontSize: 9, borderRadius: 4,
+    },
+    // fundo do Feirão de Empregos (label vazio = só o contorno)
+    {
+        id: 'feirao-empregos', label: '',
+        x: 775, y: 130, width: 285, height: 112, color: '#ca8a04', borderRadius: 8,
     },
     {
         id: 'wc', label: 'W.C',
@@ -312,6 +330,7 @@ export const venueLines: string[] = mainLines.map(d => shiftPath(d, OY));
 export const corridors: Corridor[] = [];
 
 export const annotations: MapAnnotation[] = [
+    { type: 'text', label: 'FEIRÃO DE EMPREGOS — stands 3×3 m', x: 917, y: 254, fontSize: 10, color: '#facc15' },
     { type: 'entrance', label: '↓ ENTRADA', x: 540, y: 148, fontSize: 13, color: '#22c55e' },
     { type: 'text', label: 'Jardim', x: 240, y: 560, fontSize: 16, color: '#4ade80' },
     { type: 'text', label: 'Jardim', x: 627, y: 560, fontSize: 12, color: '#4ade80', rotation: -90 },

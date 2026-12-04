@@ -61,8 +61,6 @@ export interface Sector {
 //
 //  Numeração (sequencial; dentro do bloco: esquerda→direita, cima→baixo):
 //    1–247   setores 1 a 21
-//    248–253 Alimentação (tendas 10×10m)
-//    254–259 Bar (tendas 10×10m)
 //
 //  O "miolo" (setores 1–21) é desenhado em coordenadas próprias e
 //  depois deslocado OY px para baixo, abrindo espaço para a faixa
@@ -175,11 +173,11 @@ const mainAreas: SpecialArea[] = [
     },
     {
         id: 'palco', label: 'PALCO',
-        x: 1190, y: 330, width: 90, height: 44, color: '#a21caf', textColor: '#f5d0fe', fontSize: 14, borderRadius: 6,
+        x: 1270, y: 45, width: 150, height: 80, color: '#a21caf', textColor: '#f5d0fe', fontSize: 20, borderRadius: 8,
     },
     {
-        id: 'bar-centro', label: 'BAR',
-        x: 1190, y: 385, width: 90, height: 40, color: '#0e7490', textColor: '#a5f3fc', fontSize: 14, borderRadius: 6,
+        id: 'bares-gourmet', label: 'BARES', subLabel: 'e Espaço Gourmet',
+        x: 1190, y: 235, width: 135, height: 150, color: '#0e7490', textColor: '#a5f3fc', fontSize: 18, borderRadius: 8,
     },
     {
         id: 'lounge-t3', label: 'LOUNGE T3',
@@ -187,7 +185,7 @@ const mainAreas: SpecialArea[] = [
     },
     {
         id: 'banheiro', label: 'BANHEIRO QUÍMICO',
-        x: 220, y: 1075, width: 200, height: 85, color: '#475569', textColor: '#e2e8f0', fontSize: 14, borderRadius: 6,
+        x: 1280, y: 440, width: 175, height: 90, color: '#475569', textColor: '#e2e8f0', fontSize: 14, borderRadius: 6,
     },
     {
         id: 'pm-mg', label: 'PM MG',
@@ -246,16 +244,7 @@ standPositions.forEach(p => { p.y += OY; });
 sectors.forEach(s => { s.labelY += OY; });
 mainAreas.forEach(a => { a.y += OY; });
 
-// ════════════════════════════════════════════════════════════
-//  FAIXA SUPERIOR — Alimentação / Bar (stands 248–259)
-// ════════════════════════════════════════════════════════════
-const TENT_Y = 185;
-sector(101, 'Alimentação', 690, TENT_Y - 42, 180, true);
-addBlock(101, 690, TENT_Y, 1, 6, 'outro');
-sector(102, 'Bar', 940, TENT_Y - 42, 120, true);
-addBlock(102, 940, TENT_Y, 1, 6, 'outro');
-
-export const TOTAL_STANDS = standPositions.length; // 259
+export const TOTAL_STANDS = standPositions.length; // 247
 
 const topAreas: SpecialArea[] = [
     // 4 tendas do Feirão
@@ -270,11 +259,6 @@ const topAreas: SpecialArea[] = [
     {
         id: 'emerg-credenciamento', label: 'EMERGÊNCIA',
         x: 520, y: 290, width: 90, height: 26, color: '#b91c1c', textColor: '#fecaca', fontSize: 9, borderRadius: 4,
-    },
-    // fundo das tendas de Alimentação/Bar (label vazio = só o contorno)
-    {
-        id: 'tendas-alim-bar', label: '',
-        x: 675, y: 130, width: 485, height: 112, color: '#ca8a04', borderRadius: 8,
     },
     {
         id: 'wc', label: 'W.C',
@@ -332,7 +316,6 @@ export const annotations: MapAnnotation[] = [
     { type: 'text', label: 'Jardim', x: 240, y: 560, fontSize: 16, color: '#4ade80' },
     { type: 'text', label: 'Jardim', x: 627, y: 560, fontSize: 12, color: '#4ade80', rotation: -90 },
     { type: 'text', label: '4×4 m · individuais', x: 1300, y: 1086 + OY, fontSize: 11, color: '#4ade80' },
-    { type: 'text', label: 'ALIMENTAÇÃO · BAR — tendas 10×10m', x: 917, y: 254, fontSize: 10, color: '#facc15' },
 ];
 
 // ============================================================

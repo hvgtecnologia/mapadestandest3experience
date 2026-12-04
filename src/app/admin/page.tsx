@@ -10,6 +10,14 @@ import { standStatusAccent, standStatusLabels, standTypeLabels } from '@/utils/s
 import Link from 'next/link';
 import * as XLSX from 'xlsx';
 import { PARTES, updatePartes } from '@/utils/partes';
+import { sectorOf, sectors } from '@/data/mapLayout';
+
+/** "11 · Soluções Empresariais" (tendas não têm número de setor). */
+const setorDe = (numero: number) => {
+    const s = sectorOf(numero);
+    if (!s) return '—';
+    return s.hideBadge ? s.nome : `${String(s.numero).padStart(2, '0')} · ${s.nome}`;
+};
 
 export default function AdminPage() {
     const { stands, loading, stats, updateStand } = useStands();
@@ -18,6 +26,7 @@ export default function AdminPage() {
     const [filterStatus, setFilterStatus] = useState<StandStatus | 'todos'>('todos');
     const [filterTipo, setFilterTipo] = useState<StandType | 'todos'>('todos');
     const [searchQuery, setSearchQuery] = useState('');
+    const [filterSetor, setFilterSetor] = useState('todos');
     const [sortField, setSortField] = useState<'numero' | 'status' | 'empresa'>('numero');
     const [sortAsc, setSortAsc] = useState(true);
 
@@ -30,12 +39,16 @@ export default function AdminPage() {
         if (filterTipo !== 'todos') {
             result = result.filter((s) => s.tipo === filterTipo);
         }
+        if (filterSetor !== 'todos') {
+            result = result.filter((s) => String(sectorOf(s.numero)?.numero) === filterSetor);
+        }
         if (searchQuery.trim()) {
             const q = searchQuery.toLowerCase();
             result = result.filter(
                 (s) =>
                     s.empresa?.toLowerCase().includes(q) ||
-                    String(s.numero).includes(q)
+                    String(s.numero).includes(q) ||
+                    setorDe(s.numero).toLowerCase().includes(q)
             );
         }
 
@@ -48,7 +61,7 @@ export default function AdminPage() {
         });
 
         return result;
-    }, [stands, filterStatus, filterTipo, searchQuery, sortField, sortAsc]);
+    }, [stands, filterStatus, filterTipo, filterSetor, searchQuery, sortField, sortAsc]);
 
     const handleSort = (field: 'numero' | 'status' | 'empresa') => {
         if (sortField === field) {
@@ -88,6 +101,7 @@ export default function AdminPage() {
     const exportXLSX = () => {
         const data = filteredStands.map((s) => ({
             'Número': s.numero,
+            'Setor': setorDe(s.numero),
             'Empresa': s.empresa || '',
             'Terços': s.partes ? `${s.partes.orientacao ?? 'vertical'} — ` + PARTES.map(p => `${p}: ${standStatusLabels[s.partes![p].status]}${s.partes![p].empresa ? ` (${s.partes![p].empresa})` : ''}`).join(' | ') : 'Inteiro',
             'Status': standStatusLabels[s.status] || s.status,
@@ -97,6 +111,7 @@ export default function AdminPage() {
         // Ajustar largura das colunas
         ws['!cols'] = [
             { wch: 8 },   // Número
+            { wch: 40 },  // Setor
             { wch: 30 },  // Empresa
             { wch: 60 },  // Terços
             { wch: 14 },  // Status
@@ -152,12 +167,22 @@ export default function AdminPage() {
                     <div className="flex-1 min-w-[200px]">
                         <input
                             type="text"
-                            placeholder="Buscar por empresa ou número"
+                            placeholder="Buscar por empresa, número ou setor"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             className={`w-full ${field}`}
                         />
                     </div>
+
+                    {/* Setor filter */}
+                    <select value={filterSetor} onChange={(e) => setFilterSetor(e.target.value)} className={`${field} max-w-full`}>
+                        <option className="text-[#0F2850]" value="todos">Todos os setores</option>
+                        {[...sectors].sort((a, b) => a.numero - b.numero).map(s => (
+                            <option className="text-[#0F2850]" key={s.numero} value={s.numero}>
+                                {s.hideBadge ? `Tenda · ${s.nome}` : `${String(s.numero).padStart(2, '0')} · ${s.nome}`}
+                            </option>
+                        ))}
+                    </select>
 
                     {/* Status filter */}
                     <select
@@ -203,6 +228,7 @@ export default function AdminPage() {
                                     >
                                         # {sortField === 'numero' && (sortAsc ? '↑' : '↓')}
                                     </th>
+                                    <th className="px-5 py-4 text-left text-[#C8CEDA] font-semibold text-xs tracking-[.14em] uppercase">Setor</th>
                                     <th
                                         className="px-5 py-4 text-left text-[#C8CEDA] font-semibold text-xs tracking-[.14em] uppercase cursor-pointer hover:text-white transition-colors"
                                         onClick={() => handleSort('status')}
@@ -230,6 +256,7 @@ export default function AdminPage() {
                                                 {String(stand.numero).padStart(2, '0')}
                                             </span>
                                         </td>
+                                        <td className="px-5 py-3 text-[#C8CEDA] text-xs">{setorDe(stand.numero)}</td>
                                         <td className="px-5 py-3">
                                             <span
                                                 className="inline-block px-2.5 py-1 rounded-full text-[11px] font-bold tracking-[.1em] uppercase"

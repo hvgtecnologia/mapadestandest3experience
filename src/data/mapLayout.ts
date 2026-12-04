@@ -223,10 +223,11 @@ const mainAreas: SpecialArea[] = [
         x: 520, y: 440, width: 28, height: 90, color: '#b91c1c', textColor: '#fecaca', fontSize: 9, borderRadius: 4, rotation: -90,
     },
     // veículos (faixa direita, junto à Rua Carlos Paulinho Cardoso)
-    ...['veículo 01', 'veículo 02', 'veículo 03', 'veículo 04', 'trator agro', 'trator amarelo', 'moto', 'moto elétrica']
+    // lidos de baixo para cima: trator agrícola, trator amarelo, moto elétrica, veículos 01 a 04
+    ...['veículo 04', 'veículo 03', 'veículo 02', 'veículo 01', 'moto elétrica', 'trator amarelo', 'trator agrícola']
         .map((label, i): SpecialArea => ({
             id: `veiculo-${i}`, label,
-            x: 1345, y: 470 + i * 58, width: 110, height: 48,
+            x: 1345, y: 558 + i * 58, width: 110, height: 48,
             color: i < 4 ? '#475569' : '#65a30d', textColor: '#e2e8f0', fontSize: 12, borderRadius: 6,
         })),
 ];

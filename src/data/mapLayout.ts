@@ -61,6 +61,7 @@ export interface Sector {
 //
 //  Numeração (sequencial; dentro do bloco: esquerda→direita, cima→baixo):
 //    1–247   setores 1 a 21
+//    240 sem uso
 //    248–251 Feirão de Empregos (stands 3×3 m)
 //
 //  O "miolo" (setores 1–21) é desenhado em coordenadas próprias e
@@ -150,18 +151,20 @@ const LOW_Y = 1000;
         addBlock(n, GRID_X[i], LOW_Y, 6, 2);
     });
 
-// 20 Agro — 10 stands individuais de 4×4 m, colados ao muro na esquina
-// (Av. Geraldo Athayde × linha do trem): descem o muro direito e seguem a diagonal
+// 20 Agro — 9 stands individuais de 4×4 m em "L" na esquina
+// (Av. Geraldo Athayde × linha do trem): 4 em cima (muro direito),
+// 1 na quina e 4 embaixo (muro inclinado)
 const AGRO_LADO = 40;
 const AGRO_POS: [number, number][] = [
-    [1422, 970], [1422, 1016], [1422, 1062], [1422, 1108],
-    [1378, 1150], [1334, 1191], [1290, 1232], [1246, 1273],
-    [1202, 1305], [1156, 1305],
+    [1420, 925], [1420, 973], [1420, 1021], [1420, 1069],
+    [1398, 1125],
+    [1348, 1172], [1298, 1219], [1248, 1265], [1198, 1305],
 ];
 sector(20, 'Agro', 1225, 1040, 150);
 AGRO_POS.forEach(([x, y]) => {
     standPositions.push({ numero: nextNumero++, tipo: 'prata', setor: 20, x, y, width: AGRO_LADO, height: AGRO_LADO });
 });
+nextNumero++; // 240 fica sem uso, para não renumerar os stands seguintes
 
 // 21 Kids e Playground — 1 × 7
 sector(21, 'Kids e Playground', 700, 1230, 200);
@@ -174,7 +177,11 @@ const mainAreas: SpecialArea[] = [
     },
     {
         id: 'palco', label: 'PALCO',
-        x: 1270, y: 45, width: 150, height: 80, color: '#a21caf', textColor: '#f5d0fe', fontSize: 20, borderRadius: 8,
+        x: 1285, y: 22, width: 170, height: 62, color: '#a21caf', textColor: '#f5d0fe', fontSize: 20, borderRadius: 8,
+    },
+    {
+        id: 'frontstage', label: 'FRONTSTAGE', subLabel: 'T3 HUB',
+        x: 1285, y: 92, width: 170, height: 100, color: '#b91c1c', textColor: '#fecaca', fontSize: 18, borderRadius: 8,
     },
     {
         id: 'bares-gourmet', label: 'BARES', subLabel: 'e Espaço Gourmet',
@@ -186,7 +193,7 @@ const mainAreas: SpecialArea[] = [
     },
     {
         id: 'banheiro', label: 'BANHEIRO QUÍMICO',
-        x: 1280, y: 440, width: 175, height: 90, color: '#475569', textColor: '#e2e8f0', fontSize: 14, borderRadius: 6,
+        x: 1280, y: 440, width: 175, height: 80, color: '#475569', textColor: '#e2e8f0', fontSize: 14, borderRadius: 6,
     },
     {
         id: 'praca-alimentacao', label: 'PRAÇA DE ALIMENTAÇÃO',
@@ -230,7 +237,7 @@ const mainAreas: SpecialArea[] = [
     ...['veículo 04', 'veículo 03', 'veículo 02', 'veículo 01', 'moto elétrica', 'trator amarelo', 'trator agrícola']
         .map((label, i): SpecialArea => ({
             id: `veiculo-${i}`, label,
-            x: 1345, y: 558 + i * 58, width: 110, height: 48,
+            x: 1300, y: 532 + i * 54, width: 110, height: 46,
             color: i < 4 ? '#475569' : '#65a30d', textColor: '#e2e8f0', fontSize: 12, borderRadius: 6,
         })),
 ];
@@ -257,7 +264,7 @@ sector(101, 'Feirão de Empregos', 802, 143, 230, true);
     standPositions.push({ numero: nextNumero++, tipo: 'outro', setor: 101, x: 808 + i * 58, y: 186, width: 44, height: 44 });
 });
 
-export const TOTAL_STANDS = standPositions.length; // 251
+export const TOTAL_STANDS = standPositions.length; // 250
 
 const topAreas: SpecialArea[] = [
     // 4 tendas do Feirão
@@ -334,7 +341,7 @@ export const annotations: MapAnnotation[] = [
     { type: 'entrance', label: '↓ ENTRADA', x: 540, y: 148, fontSize: 13, color: '#22c55e' },
     { type: 'text', label: 'Jardim', x: 240, y: 560, fontSize: 16, color: '#4ade80' },
     { type: 'text', label: 'Jardim', x: 627, y: 560, fontSize: 12, color: '#4ade80', rotation: -90 },
-    { type: 'text', label: '4×4 m · individuais', x: 1300, y: 1086 + OY, fontSize: 11, color: '#4ade80' },
+    { type: 'text', label: '9 stands · 4×4 m', x: 1300, y: 1086 + OY, fontSize: 11, color: '#4ade80' },
 ];
 
 // ============================================================
